@@ -33,6 +33,24 @@ app.get("/keiyo_add", (req, res) => {
   res.render('db2', { data: station });
 });
 
+// プログラミング言語のデータ（本来ならDBに置く）
+let lang = [
+  { id:1, name:"C", year:1972, creator:"デニス・リッチー"},
+  { id:2, name:"Python", year:1991, creator:"グイド・ヴァンロッサム"},
+  { id:3, name:"Java", year:1995, creator:"ジェームズ・ゴスリン"},
+  { id:4, name:"JavaScript", year:1995, creator:"ブレンダン・アイク"},
+  { id:5, name:"Ruby", year:1995, creator:"まつもとゆきひろ"},
+  { id:6, name:"Go", year:2009, creator:"ロブ・パイクほか"},
+  { id:7, name:"Rust", year:2010, creator:"グレイドン・ホアー"},
+  { id:8, name:"Swift", year:2014, creator:"クリス・ラトナー"},
+];
+
+// プログラミング言語の一覧表示
+app.get("/lang", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('lang', { data: lang });
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";

@@ -78,3 +78,19 @@ stateDiagram-v2
 id | number | 駅ID | 数値
 code | text | 駅コード | 例：JE99
 name | text | 駅名 | 例：幕張メッセ
+
+### プログラミング言語一覧 関係
+#### ページ遷移図
+```mermaid
+stateDiagram-v2
+[*] --> /lang
+```
+
+#### データの構造（スキーマ）
+
+項目名 | 型 | 内容
+-|-|-
+id | 数値 | 言語ID
+name | 文字列 | 言語名
+year | 数値 | 登場年
+creator | 文字列 | 主な開発者
