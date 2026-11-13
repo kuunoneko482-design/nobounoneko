@@ -51,6 +51,19 @@ app.get("/lang", (req, res) => {
   res.render('lang', { data: lang });
 });
 
+// プログラミング言語の追加（public/lang_add.html のフォームから呼ばれる）
+app.get("/lang_add", (req, res) => {
+  let id = Number( req.query.id );
+  let name = req.query.name;
+  let year = Number( req.query.year );
+  let creator = req.query.creator;
+  let newdata = { id: id, name: name, year: year, creator: creator };
+  lang.push( newdata );
+  // 追加後は一覧ページにリダイレクトする
+  // （再読み込みしても同じデータが二重に追加されない）
+  res.redirect('/lang');
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";

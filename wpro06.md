@@ -84,7 +84,20 @@ name | text | 駅名 | 例：幕張メッセ
 ```mermaid
 stateDiagram-v2
 [*] --> /lang
+/lang --> /public/lang_add.html:言語を追加する
+/public/lang_add.html --> /lang_add:登録
+/lang_add --> /lang:リダイレクト
+/public/lang_add.html --> /lang:言語一覧に戻る
 ```
+
+#### /lang_add のパラメータ
+
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+id | number | 言語ID | 数値
+name | text | 言語名 | 例：Kotlin
+year | number | 登場年 | 例：2011
+creator | text | 主な開発者 | 例：JetBrains
 
 #### データの構造（スキーマ）
 
