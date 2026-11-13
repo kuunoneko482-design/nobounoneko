@@ -4,6 +4,35 @@ const app = express();
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 
+// 京葉線の駅のデータ（本来ならDBに置く）
+let station = [
+  { id:1, code:"JE01", name:"東京駅"},
+  { id:2, code:"JE07", name:"舞浜駅"},
+  { id:3, code:"JE12", name:"新習志野駅"},
+  { id:4, code:"JE13", name:"幕張豊砂駅"},
+  { id:5, code:"JE14", name:"海浜幕張駅"},
+  { id:6, code:"JE05", name:"新浦安駅"},
+];
+
+// 駅の一覧表示（db1.ejs は列挙するだけ，db2.ejs は表で表示する）
+app.get("/keiyo", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('db2', { data: station });
+});
+
+// 駅の追加（public/keiyo_add.html のフォームから呼ばれる）
+app.get("/keiyo_add", (req, res) => {
+  let id = Number( req.query.id );
+  let code = req.query.code;
+  let name = req.query.name;
+  let newdata = { id: id, code: code, name: name };
+  station.push( newdata );
+  // 例1：データ登録画面に戻す場合
+  // res.redirect('/public/keiyo_add.html');
+  // 例2：データ一覧画面を返す場合（こちらを採用）
+  res.render('db2', { data: station });
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
