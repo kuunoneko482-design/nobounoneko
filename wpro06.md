@@ -51,3 +51,30 @@ total | hidden | 対戦数 | 0
 hand | radio | ユーザの手 | グー/チョキ/パー
 win | hidden | 勝利数 | これまでの勝利数
 total | hidden | 対戦数 | これまでの対戦数
+
+### 京葉線の駅（一覧表示・追加）関係
+#### ページ遷移図（データ一覧画面を返す：採用）
+```mermaid
+stateDiagram-v2
+[*] --> /keiyo
+/keiyo --> /public/keiyo_add.html:駅を追加する
+/public/keiyo_add.html --> /keiyo_add:登録
+/keiyo_add --> /public/keiyo_add.html:駅を追加する
+/public/keiyo_add.html --> /keiyo:駅一覧に戻る
+```
+
+#### 参考：データ登録画面にリダイレクトする場合
+```mermaid
+stateDiagram-v2
+[*] --> /public/keiyo_add.html
+/public/keiyo_add.html --> /keiyo_add
+/keiyo_add --> /public/keiyo_add.html:リダイレクト
+```
+
+#### /keiyo_add のパラメータ
+
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+id | number | 駅ID | 数値
+code | text | 駅コード | 例：JE99
+name | text | 駅名 | 例：幕張メッセ
