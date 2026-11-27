@@ -1,8 +1,11 @@
+"use strict";
 const express = require("express");
 const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+// POSTで送られたフォームの内容を req.body で受け取れるようにする
+app.use(express.urlencoded({ extended: true }));
 
 // 京葉線の駅のデータ（本来ならDBに置く）
 let station = [
