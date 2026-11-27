@@ -36,6 +36,31 @@ app.get("/keiyo_add", (req, res) => {
   res.render('db2', { data: station });
 });
 
+// 京葉線の駅の詳しいデータ（keiyo2用．本来ならDBに置く）
+// passengers（1日の乗車人数）はおおよその目安
+let station2 = [
+  { id:1, code:"JE01", name:"東京駅", change:"総武本線，中央線，etc", passengers:403831, distance:0 },
+  { id:2, code:"JE05", name:"新木場駅", change:"京成線", passengers:67206, distance:7.4 },
+  { id:3, code:"JE07", name:"舞浜駅", change:"舞浜リゾートライン", passengers:76156, distance:12.7 },
+  { id:4, code:"JE12", name:"新習志野駅", change:"", passengers:11655, distance:28.3 },
+  { id:5, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
+  { id:6, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
+];
+
+// 一覧
+app.get("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('keiyo2', { data: station2 });
+});
+
+// Read（詳細表示）
+app.get("/keiyo2/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_detail', { id: number, data: detail });
+});
+
 // プログラミング言語のデータ（本来ならDBに置く）
 let lang = [
   { id:1, name:"C", year:1972, creator:"デニス・リッチー"},
