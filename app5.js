@@ -53,12 +53,33 @@ app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', { data: station2 });
 });
 
+// Create（新規登録のフォームを表示）
+// ※ /keiyo2/:number より前に書く（逆だと create が番号として扱われる）
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
 // Read（詳細表示）
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
   res.render('keiyo2_detail', { id: number, data: detail });
+});
+
+// Create（新規登録の処理．keiyo2_new.html のフォームからPOSTで呼ばれる）
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = station2.length + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  console.log( station2 );
+  // 一覧にリダイレクトする（再読み込みで二重登録されないように）
+  res.redirect('/keiyo2');
 });
 
 // プログラミング言語のデータ（本来ならDBに置く）
