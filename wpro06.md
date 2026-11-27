@@ -107,3 +107,68 @@ id | 数値 | 言語ID
 name | 文字列 | 言語名
 year | 数値 | 登場年
 creator | 文字列 | 主な開発者
+
+### 京葉線データベースアプリ（keiyo2）関係
+#### リソース名と機能
+
+機能 | メソッド | リソース名 | 内容
+-|-|-|-
+一覧 | GET | /keiyo2 | 駅の一覧を表示する
+新規登録（フォーム） | GET | /keiyo2/create | 新規登録フォーム（/public/keiyo2_new.html）へリダイレクト
+新規登録（処理） | POST | /keiyo2 | 駅を追加して一覧へリダイレクト
+詳細表示 | GET | /keiyo2/:number | number番目の駅の詳細を表示する
+編集（フォーム） | GET | /keiyo2/edit/:number | number番目の駅の編集フォームを表示する
+更新（処理） | POST | /keiyo2/update/:number | number番目の駅を更新して一覧へリダイレクト
+削除（処理） | GET | /keiyo2/delete/:number | number番目の駅を削除して一覧へリダイレクト
+
+※ :number は配列 station2 の番号（0から始まる）
+
+#### ページ遷移図
+```mermaid
+stateDiagram-v2
+state "/keiyo2" as list
+state "/keiyo2/:number" as detail
+state "/keiyo2/create" as create
+state "/public/keiyo2_new.html" as newform
+state "POST /keiyo2" as add
+state "/keiyo2/edit/:number" as edit
+state "POST /keiyo2/update/:number" as update
+state "/keiyo2/delete/:number" as delete
+
+[*] --> list
+list --> detail : 駅名をクリック
+list --> create : 追加
+create --> newform : リダイレクト
+newform --> add : 登録(1)
+newform --> list : 駅一覧に戻る
+add --> list : リダイレクト
+detail --> edit : 編集
+detail --> delete : 削除
+detail --> list : 駅一覧に戻る
+edit --> update : 更新(2)
+edit --> detail : 詳細に戻る
+edit --> list : 駅一覧に戻る
+update --> list : リダイレクト
+delete --> list : リダイレクト
+```
+
+#### (1)(2)のパラメータ（リクエストボディ）
+
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+code | text | 駅コード | 例：JE14
+name | text | 駅名 | 例：海浜幕張駅
+change | text | 乗り換え線 | 例：内房線，外房線（空欄可）
+passengers | text | 1日の乗車人数 | 数値
+distance | text | 東京駅からの距離(km) | 数値
+
+#### データの構造（スキーマ）
+
+項目名 | 型 | 内容
+-|-|-
+id | 数値 | 駅ID
+code | 文字列 | 駅コード
+name | 文字列 | 駅名
+change | 文字列 | 乗り換え線
+passengers | 数値 | 1日の乗車人数
+distance | 数値 | 東京駅からの距離(km)
