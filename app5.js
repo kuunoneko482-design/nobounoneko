@@ -82,6 +82,27 @@ app.post("/keiyo2", (req, res) => {
   res.redirect('/keiyo2');
 });
 
+// Edit（編集のフォームを表示）
+app.get("/keiyo2/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_edit', { id: number, data: detail });
+});
+
+// Update（更新の処理．keiyo2_edit.ejs のフォームからPOSTで呼ばれる）
+app.post("/keiyo2/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2[req.params.number].code = req.body.code;
+  station2[req.params.number].name = req.body.name;
+  station2[req.params.number].change = req.body.change;
+  station2[req.params.number].passengers = req.body.passengers;
+  station2[req.params.number].distance = req.body.distance;
+  console.log( station2 );
+  res.redirect('/keiyo2');
+});
+
 // プログラミング言語のデータ（本来ならDBに置く）
 let lang = [
   { id:1, name:"C", year:1972, creator:"デニス・リッチー"},
