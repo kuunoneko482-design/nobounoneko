@@ -103,6 +103,15 @@ app.post("/keiyo2/update/:number", (req, res) => {
   res.redirect('/keiyo2');
 });
 
+// Delete（削除の処理．詳細表示ページの「削除」から呼ばれる）
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2.splice( req.params.number, 1 );
+  res.redirect('/keiyo2');
+});
+
 // プログラミング言語のデータ（本来ならDBに置く）
 let lang = [
   { id:1, name:"C", year:1972, creator:"デニス・リッチー"},
