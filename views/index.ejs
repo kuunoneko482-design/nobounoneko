@@ -2,57 +2,41 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>記録管理システム</title>
+  <title>記録管理アプリ</title>
   <link rel="stylesheet" href="/public/report.css">
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="site-title"><a href="/">記録管理システム</a></p>
-      <nav class="nav">
-        <a href="/book">読書記録</a>
-        <a href="/game">ゲームライブラリ</a>
-        <a href="/song">お気に入り楽曲リスト</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="card">
-      <h2>システム一覧</h2>
-      <p>利用するシステムを選んでください。すべてのシステムで、一覧表示・詳細表示・新規登録・編集・削除を同じ操作で行えます。</p>
-      <div class="home-grid">
-        <div class="home-card">
-          <div>
-            <h3>読書記録</h3>
-            <p>読んだ本・読みたい本をタイトルや著者、評価と一緒に記録します。</p>
-            <p class="count-badge">現在の登録件数：<%= bookCount %>件</p>
-          </div>
-          <div>
-            <a class="btn btn-primary" href="/book">読書記録を開く</a>
-          </div>
-        </div>
-        <div class="home-card">
-          <div>
-            <h3>ゲームライブラリ</h3>
-            <p>遊んだゲーム・遊びたいゲームを機種やプレイ時間と一緒に記録します。</p>
-            <p class="count-badge">現在の登録件数：<%= gameCount %>件</p>
-          </div>
-          <div>
-            <a class="btn btn-primary" href="/game">ゲームライブラリを開く</a>
-          </div>
-        </div>
-        <div class="home-card">
-          <div>
-            <h3>お気に入り楽曲リスト</h3>
-            <p>好きな曲をアーティスト名やお気に入り度と一緒に記録します。</p>
-            <p class="count-badge">現在の登録件数：<%= songCount %>件</p>
-          </div>
-          <div>
-            <a class="btn btn-primary" href="/song">楽曲リストを開く</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <div class="container">
+    <nav class="nav">
+      <a href="/" class="current">トップ</a>
+      <a href="/book">読書記録</a>
+      <a href="/game">ゲームライブラリ</a>
+      <a href="/song">お気に入り楽曲</a>
+    </nav>
+    <h2>システム一覧</h2>
+    <p class="summary">使うシステムを選んでください。</p>
+    <table>
+      <tr>
+        <th>システム名</th>
+        <th>内容</th>
+        <th>件数</th>
+      </tr>
+      <tr>
+        <td><a href="/book">読書記録</a></td>
+        <td>読んだ本・読みたい本の記録</td>
+        <td><%= bookCount %>件</td>
+      </tr>
+      <tr>
+        <td><a href="/game">ゲームライブラリ</a></td>
+        <td>遊んだゲーム・遊びたいゲームの記録</td>
+        <td><%= gameCount %>件</td>
+      </tr>
+      <tr>
+        <td><a href="/song">お気に入り楽曲リスト</a></td>
+        <td>好きな曲の記録</td>
+        <td><%= songCount %>件</td>
+      </tr>
+    </table>
+  </div>
 </body>
 </html>

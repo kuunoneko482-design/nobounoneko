@@ -2,66 +2,60 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>曲の新規登録 - お気に入り楽曲リスト</title>
+  <title>曲の新規登録</title>
   <link rel="stylesheet" href="/public/report.css">
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="site-title"><a href="/">記録管理システム</a></p>
-      <nav class="nav">
-        <a href="/book">読書記録</a>
-        <a href="/game">ゲームライブラリ</a>
-        <a href="/song" class="active">お気に入り楽曲リスト</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="card">
-      <h2>曲の新規登録</h2>
-      <form action="/song" method="POST">
-        <table class="form-table">
-          <tr>
-            <th><label for="title">曲名<span class="required-mark">*</span></label></th>
-            <td><input type="text" id="title" name="title" required></td>
-          </tr>
-          <tr>
-            <th><label for="artist">アーティスト<span class="required-mark">*</span></label></th>
-            <td><input type="text" id="artist" name="artist" required></td>
-          </tr>
-          <tr>
-            <th><label for="album">収録アルバム</label></th>
-            <td><input type="text" id="album" name="album"><span class="note">（空欄可）</span></td>
-          </tr>
-          <tr>
-            <th><label for="year">発売年<span class="required-mark">*</span></label></th>
-            <td><input type="number" id="year" name="year" min="1900" max="2030" step="1" required></td>
-          </tr>
-          <tr>
-            <th><label for="genre">ジャンル<span class="required-mark">*</span></label></th>
-            <td><input type="text" id="genre" name="genre" placeholder="例：J-POP, ロック" required></td>
-          </tr>
-          <tr>
-            <th>お気に入り度（1〜5）<span class="required-mark">*</span></th>
-            <td>
-              <div class="radio-group">
-                <label><input type="radio" name="rating" value="1" required> 1</label>
-                <label><input type="radio" name="rating" value="2"> 2</label>
-                <label><input type="radio" name="rating" value="3" checked> 3</label>
-                <label><input type="radio" name="rating" value="4"> 4</label>
-                <label><input type="radio" name="rating" value="5"> 5</label>
-              </div>
-            </td>
-          </tr>
-        </table>
-        <div class="actions">
-          <div class="actions-left">
-            <input class="btn btn-primary" type="submit" value="登録">
-            <a class="btn btn-secondary" href="/song">一覧に戻る</a>
-          </div>
+  <div class="container">
+    <nav class="nav">
+      <a href="/">トップ</a>
+      <a href="/book">読書記録</a>
+      <a href="/game">ゲームライブラリ</a>
+      <a href="/song" class="current">お気に入り楽曲</a>
+    </nav>
+    <h2>曲の新規登録</h2>
+    <form action="/song" method="POST">
+      <table class="form-table">
+        <tr>
+          <th><label for="title">曲名<span class="req">*</span></label></th>
+          <td><input type="text" id="title" name="title" required></td>
+        </tr>
+        <tr>
+          <th><label for="artist">アーティスト<span class="req">*</span></label></th>
+          <td><input type="text" id="artist" name="artist" required></td>
+        </tr>
+        <tr>
+          <th><label for="album">収録アルバム</label></th>
+          <td><input type="text" id="album" name="album"><span class="note">（空欄可）</span></td>
+        </tr>
+        <tr>
+          <th><label for="year">発売年<span class="req">*</span></label></th>
+          <td><input type="number" id="year" name="year" min="1900" max="2030" step="1" required></td>
+        </tr>
+        <tr>
+          <th><label for="genre">ジャンル<span class="req">*</span></label></th>
+          <td><input type="text" id="genre" name="genre" placeholder="例：J-POP" required></td>
+        </tr>
+        <tr>
+          <th>お気に入り度（1〜5）<span class="req">*</span></th>
+          <td>
+            <div class="radio-group">
+              <label><input type="radio" name="rating" value="1" required> 1</label>
+              <label><input type="radio" name="rating" value="2"> 2</label>
+              <label><input type="radio" name="rating" value="3" checked> 3</label>
+              <label><input type="radio" name="rating" value="4"> 4</label>
+              <label><input type="radio" name="rating" value="5"> 5</label>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div class="actions">
+        <div class="actions-left">
+          <input type="submit" value="登録">
+          <a href="/song">一覧に戻る</a>
         </div>
-      </form>
-    </section>
-  </main>
+      </div>
+    </form>
+  </div>
 </body>
 </html>

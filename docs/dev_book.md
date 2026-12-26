@@ -99,10 +99,10 @@ state "GET /book/delete/:number" as delete
 state "404 (not_found.ejs)" as notfound
 
 [*] --> top
-top --> list : 「読書記録を開く」をクリック
-list --> top : サイトタイトルをクリック
+top --> list : 「読書記録」をクリック
+list --> top : 「トップ」をクリック
 list --> detail : タイトルをクリック
-list --> create : 「新しい本を追加」をクリック
+list --> create : 「追加」をクリック
 create --> newform : リダイレクト
 newform --> add : 「登録」を送信(1)
 newform --> list : 「一覧に戻る」をクリック
@@ -120,7 +120,7 @@ update --> notfound : 不正な番号を指定
 delete --> list : リダイレクト
 delete --> notfound : 不正な番号を指定
 notfound --> list : 「読書記録の一覧に戻る」をクリック
-notfound --> top : 「トップページに戻る」をクリック
+notfound --> top : 「トップに戻る」をクリック
 ```
 
 ※ 全画面の上部ナビゲーションから `/`（トップ），`/book`，`/game`，`/song` へ移動できる．

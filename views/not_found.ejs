@@ -2,33 +2,25 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>データが見つかりません - <%= systemName %></title>
+  <title>データが見つかりません</title>
   <link rel="stylesheet" href="/public/report.css">
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="site-title"><a href="/">記録管理システム</a></p>
-      <nav class="nav">
-        <a href="/book">読書記録</a>
-        <a href="/game">ゲームライブラリ</a>
-        <a href="/song">お気に入り楽曲リスト</a>
-      </nav>
+  <div class="container">
+    <nav class="nav">
+      <a href="/">トップ</a>
+      <a href="/book">読書記録</a>
+      <a href="/game">ゲームライブラリ</a>
+      <a href="/song">お気に入り楽曲</a>
+    </nav>
+    <h2>データが見つかりません（404）</h2>
+    <p>指定された番号のデータは <%= systemName %> にありません。</p>
+    <div class="actions">
+      <div class="actions-left">
+        <a href="<%= listPath %>"><%= systemName %>の一覧に戻る</a>
+        <a href="/">トップに戻る</a>
+      </div>
     </div>
-  </header>
-  <main>
-    <section class="card">
-      <h2>404：データが見つかりません</h2>
-      <div class="error-box">
-        <p>指定された番号のデータは <%= systemName %> に存在しません。URLを確認するか、一覧ページから選び直してください。</p>
-      </div>
-      <div class="actions">
-        <div class="actions-left">
-          <a class="btn btn-primary" href="<%= listPath %>"><%= systemName %>の一覧に戻る</a>
-          <a class="btn btn-secondary" href="/">トップページに戻る</a>
-        </div>
-      </div>
-    </section>
-  </main>
+  </div>
 </body>
 </html>

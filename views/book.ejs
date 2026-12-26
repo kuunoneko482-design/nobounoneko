@@ -6,48 +6,36 @@
   <link rel="stylesheet" href="/public/report.css">
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="site-title"><a href="/">記録管理システム</a></p>
-      <nav class="nav">
-        <a href="/book" class="active">読書記録</a>
-        <a href="/game">ゲームライブラリ</a>
-        <a href="/song">お気に入り楽曲リスト</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="card">
-      <h2>読書記録の一覧</h2>
-      <div class="meta-row">
-        <span class="count-badge">全 <%= data.length %> 件</span>
-        <a class="btn btn-primary" href="/book/create">新しい本を追加</a>
-      </div>
-      <% if (data.length === 0) { %>
-        <p class="empty-message">登録されている本はありません。「新しい本を追加」から登録してください。</p>
-      <% } else { %>
-        <table>
-          <thead>
-            <tr>
-              <th class="col-id">ID</th>
-              <th>タイトル</th>
-              <th>著者</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% let number = 0; %>
-            <% for (let row of data) { %>
-              <tr>
-                <td class="col-id"><%= row.id %></td>
-                <td><a href="/book/<%= number %>"><%= row.title %></a></td>
-                <td><%= row.author %></td>
-              </tr>
-              <% number += 1; %>
-            <% } %>
-          </tbody>
-        </table>
-      <% } %>
-    </section>
-  </main>
+  <div class="container">
+    <nav class="nav">
+      <a href="/">トップ</a>
+      <a href="/book" class="current">読書記録</a>
+      <a href="/game">ゲームライブラリ</a>
+      <a href="/song">お気に入り楽曲</a>
+    </nav>
+    <h2>読書記録の一覧</h2>
+    <p class="summary">全 <%= data.length %> 件</p>
+    <% if (data.length === 0) { %>
+      <p class="empty">登録されている本はありません。</p>
+    <% } else { %>
+      <table>
+        <tr>
+          <th class="col-id">ID</th>
+          <th>タイトル</th>
+          <th>著者</th>
+        </tr>
+        <% let number = 0; %>
+        <% for (let row of data) { %>
+          <tr>
+            <td class="col-id"><%= row.id %></td>
+            <td><a href="/book/<%= number %>"><%= row.title %></a></td>
+            <td><%= row.author %></td>
+          </tr>
+          <% number += 1; %>
+        <% } %>
+      </table>
+    <% } %>
+    <p><a class="action-btn" href="/book/create">追加</a></p>
+  </div>
 </body>
 </html>

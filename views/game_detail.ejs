@@ -2,40 +2,34 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title><%= data.title %> - ゲームライブラリ</title>
+  <title><%= data.title %></title>
   <link rel="stylesheet" href="/public/report.css">
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="site-title"><a href="/">記録管理システム</a></p>
-      <nav class="nav">
-        <a href="/book">読書記録</a>
-        <a href="/game" class="active">ゲームライブラリ</a>
-        <a href="/song">お気に入り楽曲リスト</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="card">
-      <h2><%= data.title %> の詳細</h2>
-      <table class="detail-table">
-        <tr><th>ID</th><td><%= data.id %></td></tr>
-        <tr><th>タイトル</th><td><%= data.title %></td></tr>
-        <tr><th>機種</th><td><%= data.platform %></td></tr>
-        <tr><th>ジャンル</th><td><%= data.genre %></td></tr>
-        <tr><th>発売年</th><td><%= data.year %> 年</td></tr>
-        <tr><th>プレイ時間</th><td><%= data.hours %> 時間</td></tr>
-        <tr><th>状態</th><td><%= data.status %></td></tr>
-      </table>
-      <div class="actions">
-        <div class="actions-left">
-          <a class="btn btn-primary" href="/game/edit/<%= number %>">編集</a>
-          <a class="btn btn-secondary" href="/game">一覧に戻る</a>
-        </div>
-        <a class="btn btn-danger" href="/game/delete/<%= number %>">削除</a>
+  <div class="container">
+    <nav class="nav">
+      <a href="/">トップ</a>
+      <a href="/book">読書記録</a>
+      <a href="/game" class="current">ゲームライブラリ</a>
+      <a href="/song">お気に入り楽曲</a>
+    </nav>
+    <h2><%= data.title %> の詳細</h2>
+    <table class="detail-table">
+      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>タイトル</th><td><%= data.title %></td></tr>
+      <tr><th>機種</th><td><%= data.platform %></td></tr>
+      <tr><th>ジャンル</th><td><%= data.genre %></td></tr>
+      <tr><th>発売年</th><td><%= data.year %> 年</td></tr>
+      <tr><th>プレイ時間</th><td><%= data.hours %> 時間</td></tr>
+      <tr><th>状態</th><td><%= data.status %></td></tr>
+    </table>
+    <div class="actions">
+      <div class="actions-left">
+        <a class="action-btn" href="/game/edit/<%= number %>">編集</a>
+        <a href="/game">一覧に戻る</a>
       </div>
-    </section>
-  </main>
+      <a class="delete-link" href="/game/delete/<%= number %>">削除</a>
+    </div>
+  </div>
 </body>
 </html>

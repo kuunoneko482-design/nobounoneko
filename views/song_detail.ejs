@@ -2,40 +2,34 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title><%= data.title %> - お気に入り楽曲リスト</title>
+  <title><%= data.title %></title>
   <link rel="stylesheet" href="/public/report.css">
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="site-title"><a href="/">記録管理システム</a></p>
-      <nav class="nav">
-        <a href="/book">読書記録</a>
-        <a href="/game">ゲームライブラリ</a>
-        <a href="/song" class="active">お気に入り楽曲リスト</a>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <section class="card">
-      <h2><%= data.title %> の詳細</h2>
-      <table class="detail-table">
-        <tr><th>ID</th><td><%= data.id %></td></tr>
-        <tr><th>曲名</th><td><%= data.title %></td></tr>
-        <tr><th>アーティスト</th><td><%= data.artist %></td></tr>
-        <tr><th>収録アルバム</th><td><%= data.album ? data.album : "未設定" %></td></tr>
-        <tr><th>発売年</th><td><%= data.year %> 年</td></tr>
-        <tr><th>ジャンル</th><td><%= data.genre %></td></tr>
-        <tr><th>お気に入り度</th><td><%= data.rating %> / 5</td></tr>
-      </table>
-      <div class="actions">
-        <div class="actions-left">
-          <a class="btn btn-primary" href="/song/edit/<%= number %>">編集</a>
-          <a class="btn btn-secondary" href="/song">一覧に戻る</a>
-        </div>
-        <a class="btn btn-danger" href="/song/delete/<%= number %>">削除</a>
+  <div class="container">
+    <nav class="nav">
+      <a href="/">トップ</a>
+      <a href="/book">読書記録</a>
+      <a href="/game">ゲームライブラリ</a>
+      <a href="/song" class="current">お気に入り楽曲</a>
+    </nav>
+    <h2><%= data.title %> の詳細</h2>
+    <table class="detail-table">
+      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>曲名</th><td><%= data.title %></td></tr>
+      <tr><th>アーティスト</th><td><%= data.artist %></td></tr>
+      <tr><th>収録アルバム</th><td><%= data.album ? data.album : "未設定" %></td></tr>
+      <tr><th>発売年</th><td><%= data.year %> 年</td></tr>
+      <tr><th>ジャンル</th><td><%= data.genre %></td></tr>
+      <tr><th>お気に入り度</th><td><%= data.rating %> / 5</td></tr>
+    </table>
+    <div class="actions">
+      <div class="actions-left">
+        <a class="action-btn" href="/song/edit/<%= number %>">編集</a>
+        <a href="/song">一覧に戻る</a>
       </div>
-    </section>
-  </main>
+      <a class="delete-link" href="/song/delete/<%= number %>">削除</a>
+    </div>
+  </div>
 </body>
 </html>
