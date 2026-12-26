@@ -280,4 +280,4 @@ app.get("/song/:number", (req, res) => {
 
 // サーバ起動
 const PORT = 8080;
-app.listen(PORT, () => console.log(`Report app listening on http://localhost:${PORT}`));
+app.listen(PORT, () => console.log("Report app listening on http://localhost:" + PORT));
