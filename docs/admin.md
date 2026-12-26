@@ -23,7 +23,7 @@
 ### 動作環境
 
 - OS：macOS / Linux / Windows（Node.js が動作する環境）
-- 実行環境：Node.js（v18以降推奨）
+- 実行環境：Node.js（v18以降推奨．動作確認は macOS / Node.js v26.12.1 / npm 11.20.0 / Google Chrome で実施）
 - パッケージ管理：npm（または bun）
 - 依存パッケージ：`express`（`^4.21.2`），`ejs`（`^3.1.10`）
 - 使用ポート：`8080`（TCP）
