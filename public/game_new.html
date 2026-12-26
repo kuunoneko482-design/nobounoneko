@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ゲームの新規登録 - ゲームライブラリ</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="site-title"><a href="/">記録管理システム</a></p>
+      <nav class="nav">
+        <a href="/book">読書記録</a>
+        <a href="/game" class="active">ゲームライブラリ</a>
+        <a href="/song">お気に入り楽曲リスト</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>ゲームの新規登録</h2>
+      <form action="/game" method="POST">
+        <table class="form-table">
+          <tr>
+            <th><label for="title">タイトル<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="title" name="title" required></td>
+          </tr>
+          <tr>
+            <th><label for="platform">機種<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="platform" name="platform" placeholder="例：Switch, PC" required></td>
+          </tr>
+          <tr>
+            <th><label for="genre">ジャンル<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="genre" name="genre" placeholder="例：RPG, アクション" required></td>
+          </tr>
+          <tr>
+            <th><label for="year">発売年<span class="required-mark">*</span></label></th>
+            <td><input type="number" id="year" name="year" min="1970" max="2030" step="1" required></td>
+          </tr>
+          <tr>
+            <th><label for="hours">プレイ時間（時間）<span class="required-mark">*</span></label></th>
+            <td><input type="number" id="hours" name="hours" value="0" min="0" max="10000" step="1" required></td>
+          </tr>
+          <tr>
+            <th>状態<span class="required-mark">*</span></th>
+            <td>
+              <div class="radio-group">
+                <label><input type="radio" name="status" value="未プレイ" checked required> 未プレイ</label>
+                <label><input type="radio" name="status" value="プレイ中"> プレイ中</label>
+                <label><input type="radio" name="status" value="クリア"> クリア</label>
+              </div>
+            </td>
+          </tr>
+        </table>
+        <div class="actions">
+          <div class="actions-left">
+            <input class="btn btn-primary" type="submit" value="登録">
+            <a class="btn btn-secondary" href="/game">一覧に戻る</a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

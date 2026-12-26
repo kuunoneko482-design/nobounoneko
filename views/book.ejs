@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>読書記録</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="site-title"><a href="/">記録管理システム</a></p>
+      <nav class="nav">
+        <a href="/book" class="active">読書記録</a>
+        <a href="/game">ゲームライブラリ</a>
+        <a href="/song">お気に入り楽曲リスト</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>読書記録の一覧</h2>
+      <div class="meta-row">
+        <span class="count-badge">全 <%= data.length %> 件</span>
+        <a class="btn btn-primary" href="/book/create">新しい本を追加</a>
+      </div>
+      <% if (data.length === 0) { %>
+        <p class="empty-message">登録されている本はありません。「新しい本を追加」から登録してください。</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id">ID</th>
+              <th>タイトル</th>
+              <th>著者</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% let number = 0; %>
+            <% for (let row of data) { %>
+              <tr>
+                <td class="col-id"><%= row.id %></td>
+                <td><a href="/book/<%= number %>"><%= row.title %></a></td>
+                <td><%= row.author %></td>
+              </tr>
+              <% number += 1; %>
+            <% } %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %> - 読書記録</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="site-title"><a href="/">記録管理システム</a></p>
+      <nav class="nav">
+        <a href="/book" class="active">読書記録</a>
+        <a href="/game">ゲームライブラリ</a>
+        <a href="/song">お気に入り楽曲リスト</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2><%= data.title %> の詳細</h2>
+      <table class="detail-table">
+        <tr><th>ID</th><td><%= data.id %></td></tr>
+        <tr><th>タイトル</th><td><%= data.title %></td></tr>
+        <tr><th>著者</th><td><%= data.author %></td></tr>
+        <tr><th>出版社</th><td><%= data.publisher %></td></tr>
+        <tr><th>ページ数</th><td><%= data.pages %> ページ</td></tr>
+        <tr><th>状態</th><td><%= data.status %></td></tr>
+        <tr><th>評価</th><td><%= data.rating %> / 5</td></tr>
+      </table>
+      <div class="actions">
+        <div class="actions-left">
+          <a class="btn btn-primary" href="/book/edit/<%= number %>">編集</a>
+          <a class="btn btn-secondary" href="/book">一覧に戻る</a>
+        </div>
+        <a class="btn btn-danger" href="/book/delete/<%= number %>">削除</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

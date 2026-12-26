@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %> の編集 - お気に入り楽曲リスト</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="site-title"><a href="/">記録管理システム</a></p>
+      <nav class="nav">
+        <a href="/book">読書記録</a>
+        <a href="/game">ゲームライブラリ</a>
+        <a href="/song" class="active">お気に入り楽曲リスト</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2><%= data.title %> の編集</h2>
+      <form action="/song/update/<%= number %>" method="POST">
+        <table class="form-table">
+          <tr>
+            <th>ID</th>
+            <td><%= data.id %><span class="note">（変更できません）</span></td>
+          </tr>
+          <tr>
+            <th><label for="title">曲名<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="title" name="title" value="<%= data.title %>" required></td>
+          </tr>
+          <tr>
+            <th><label for="artist">アーティスト<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="artist" name="artist" value="<%= data.artist %>" required></td>
+          </tr>
+          <tr>
+            <th><label for="album">収録アルバム</label></th>
+            <td><input type="text" id="album" name="album" value="<%= data.album %>"><span class="note">（空欄可）</span></td>
+          </tr>
+          <tr>
+            <th><label for="year">発売年<span class="required-mark">*</span></label></th>
+            <td><input type="number" id="year" name="year" value="<%= data.year %>" min="1900" max="2030" step="1" required></td>
+          </tr>
+          <tr>
+            <th><label for="genre">ジャンル<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="genre" name="genre" value="<%= data.genre %>" required></td>
+          </tr>
+          <tr>
+            <th>お気に入り度（1〜5）<span class="required-mark">*</span></th>
+            <td>
+              <div class="radio-group">
+                <% for (let r = 1; r <= 5; r++) { %>
+                  <label><input type="radio" name="rating" value="<%= r %>" <%= Number(data.rating) === r ? "checked" : "" %> <%= r === 1 ? "required" : "" %>> <%= r %></label>
+                <% } %>
+              </div>
+            </td>
+          </tr>
+        </table>
+        <div class="actions">
+          <div class="actions-left">
+            <input class="btn btn-primary" type="submit" value="更新">
+            <a class="btn btn-secondary" href="/song/<%= number %>">詳細に戻る</a>
+            <a class="btn btn-secondary" href="/song">一覧に戻る</a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

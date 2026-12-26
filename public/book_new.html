@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>本の新規登録 - 読書記録</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="site-title"><a href="/">記録管理システム</a></p>
+      <nav class="nav">
+        <a href="/book" class="active">読書記録</a>
+        <a href="/game">ゲームライブラリ</a>
+        <a href="/song">お気に入り楽曲リスト</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>本の新規登録</h2>
+      <form action="/book" method="POST">
+        <table class="form-table">
+          <tr>
+            <th><label for="title">タイトル<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="title" name="title" required></td>
+          </tr>
+          <tr>
+            <th><label for="author">著者<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="author" name="author" required></td>
+          </tr>
+          <tr>
+            <th><label for="publisher">出版社<span class="required-mark">*</span></label></th>
+            <td><input type="text" id="publisher" name="publisher" required></td>
+          </tr>
+          <tr>
+            <th><label for="pages">ページ数<span class="required-mark">*</span></label></th>
+            <td><input type="number" id="pages" name="pages" min="1" max="10000" step="1" required></td>
+          </tr>
+          <tr>
+            <th>状態<span class="required-mark">*</span></th>
+            <td>
+              <div class="radio-group">
+                <label><input type="radio" name="status" value="未読" checked required> 未読</label>
+                <label><input type="radio" name="status" value="読書中"> 読書中</label>
+                <label><input type="radio" name="status" value="読了"> 読了</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th>評価（1〜5）<span class="required-mark">*</span></th>
+            <td>
+              <div class="radio-group">
+                <label><input type="radio" name="rating" value="1" required> 1</label>
+                <label><input type="radio" name="rating" value="2"> 2</label>
+                <label><input type="radio" name="rating" value="3" checked> 3</label>
+                <label><input type="radio" name="rating" value="4"> 4</label>
+                <label><input type="radio" name="rating" value="5"> 5</label>
+              </div>
+            </td>
+          </tr>
+        </table>
+        <div class="actions">
+          <div class="actions-left">
+            <input class="btn btn-primary" type="submit" value="登録">
+            <a class="btn btn-secondary" href="/book">一覧に戻る</a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

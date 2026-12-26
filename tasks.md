@@ -2,41 +2,42 @@
 
 ### タスクリスト
 
-行う作業を整理するために，タスクリストを作成できる．
-GithubのProjectよりも細かい単位で管理できるメリットがある．
-
-詳しい書式はこのページのソースコードを参照すること．
-※絵文字はGithub拡張なので，Github上で確認すること
-
-- [ ] 開発者向けドキュメントの作業
+- [x] システム実装と動作確認
+  - [x] レポート専用サーバ（`report.js`）と共通CSS・トップページ・404画面の作成
+  - [x] 読書記録（`/book`）の一覧・詳細・追加・編集・更新・削除の実装と動作確認
+  - [x] ゲームライブラリ（`/game`）の一覧・詳細・追加・編集・更新・削除の実装と動作確認
+  - [x] お気に入り楽曲リスト（`/song`）の一覧・詳細・追加・編集・更新・削除の実装と動作確認
+  - [x] 削除後のID重複なし・全件削除後の追加・不正番号での404応答・数値型変換の確認
+  - [x] `package.json` の起動コマンドを `node report.js` へ更新
+- [x] 開発者向けドキュメントの作業（システムごとに計3本：`docs/dev_book.md`，`docs/dev_game.md`，`docs/dev_song.md`）
   - [x] 対象とするシステムの決定 :thinking:
   - [x] データ構造の決定 :thinking:
-  - [ ] ページ構造の検討 :thinking:
+  - [x] ページ構造の検討 :thinking:
   - [x] ページ遷移の検討 :thinking:
   - [x] HTTPメソッドとリソース名の決定
   - [x] ページ遷移図の作成 :writing_hand:
-  - [ ] ページ構造の決定
-  - [ ] ドキュメントの構成の検討 :thinking:
-  - [ ] 概要 :writing_hand:
-  - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
-  - [ ] データ構造 :writing_hand:
-  - [ ] リソース名ごとの機能の詳細 :writing_hand:
-- [ ] 管理者向けドキュメントの構成
-  - [ ] インストールから起動までの手順確認 :computer:
-  - [ ] インストール方法 :writing_hand:
-  - [ ] 起動方法 :writing_hand:
-  - [ ] 起動できない場合 :writing_hand:
-  - [ ] 終了方法 :writing_hand:
-  - [ ] 分かっている不具合 :writing_hand:
-- [ ] 利用者向けドキュメントの作業
-  - [ ] 構成の検討 :thinking:
-  - [ ] スクリーンショットの保存と整理 :computer:
-  - [ ] 概要 :writing_hand:
-  - [ ] 使用できる機能 :writing_hand:
-  - [ ] 起動画面 :writing_hand:
-  - [ ] 一覧表示 :writing_hand:
-  - [ ] 詳細表示 :writing_hand:
-  - [ ] データ追加 :writing_hand:
-  - [ ] データ削除 :writing_hand:
-  - [ ] データ編集 :writing_hand:
-- [ ] 提出 :tada:
+  - [x] ページ構造の決定
+  - [x] ドキュメントの構成の検討 :thinking:
+  - [x] 概要 :writing_hand:
+  - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+  - [x] データ構造 :writing_hand:
+  - [x] リソース名ごとの機能の詳細 :writing_hand:
+- [x] 管理者向けドキュメントの構成（`docs/admin.md`）
+  - [x] インストールから起動までの手順確認 :computer:
+  - [x] インストール方法 :writing_hand:
+  - [x] 起動方法 :writing_hand:
+  - [x] 起動できない場合 :writing_hand:
+  - [x] 終了方法 :writing_hand:
+  - [x] 分かっている不具合 :writing_hand:
+- [x] 利用者向けドキュメントの作業（代表システム `/book`：`docs/user_book.md`）
+  - [x] 構成の検討 :thinking:
+  - [x] スクリーンショットの保存と整理 :computer:
+  - [x] 概要 :writing_hand:
+  - [x] 使用できる機能 :writing_hand:
+  - [x] 起動画面 :writing_hand:
+  - [x] 一覧表示 :writing_hand:
+  - [x] 詳細表示 :writing_hand:
+  - [x] データ追加 :writing_hand:
+  - [x] データ削除 :writing_hand:
+  - [x] データ編集 :writing_hand:
+- [x] GitHubへの登録・表示確認・最終提出準備 :tada:

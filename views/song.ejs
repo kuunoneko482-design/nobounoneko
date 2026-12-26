@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>お気に入り楽曲リスト</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="site-title"><a href="/">記録管理システム</a></p>
+      <nav class="nav">
+        <a href="/book">読書記録</a>
+        <a href="/game">ゲームライブラリ</a>
+        <a href="/song" class="active">お気に入り楽曲リスト</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <h2>お気に入り楽曲の一覧</h2>
+      <div class="meta-row">
+        <span class="count-badge">全 <%= data.length %> 件</span>
+        <a class="btn btn-primary" href="/song/create">新しい曲を追加</a>
+      </div>
+      <% if (data.length === 0) { %>
+        <p class="empty-message">登録されている曲はありません。「新しい曲を追加」から登録してください。</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id">ID</th>
+              <th>曲名</th>
+              <th>アーティスト</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% let number = 0; %>
+            <% for (let row of data) { %>
+              <tr>
+                <td class="col-id"><%= row.id %></td>
+                <td><a href="/song/<%= number %>"><%= row.title %></a></td>
+                <td><%= row.artist %></td>
+              </tr>
+              <% number += 1; %>
+            <% } %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
