@@ -2,10 +2,8 @@
 
 ## 1. 概要
 
-本システム「ゲームライブラリ」は，遊んだゲームや遊びたいゲームを一覧・詳細表示し，新規登録・編集・削除を行うWebアプリケーションである．
-授業の手本である京葉線データベースアプリ（`keiyo2`）をベースに，同一サーバ（`report.js`）上で動作する3つのシステム（`/book`，`/game`，`/song`）の1つとして統一されたリソース名・ページ遷移で実装している．
-
-本書は，本プログラムの保守・改良を行う開発者に向けて，サーバ構成，データ構造，ページ遷移，HTTPメソッドとリソース名，各機能の詳細をまとめたものである．
+遊んだゲームや遊びたいゲームを一覧・詳細表示し，新規登録・編集・削除を行うWebアプリケーションである．
+授業で作った京葉線データベースアプリ（`keiyo2`）と同じ形をベースにしており，1つのサーバ（`report.js`）上で動かす3システム（`/book`，`/game`，`/song`）の1つとしてリソース名とページ遷移を統一している．
 
 - ソースコード（GitHub）：<https://github.com/kuunoneko482-design/nobounoneko>
 - 関連仕様書：
@@ -17,50 +15,39 @@
 ### 使用する技術
 
 - Node.js
-- Express 4（Webサーバ）
-- EJS（テンプレートエンジン）
-- HTML / CSS（静的ファイル配信による共通スタイルシート）
+- Express 4
+- EJS
+- HTML / CSS
 
-いずれも授業で説明した技術のみを使用している．Reactなどのフレームワークおよび授業で説明していない技術は使用していない．
-
----
+授業で説明した技術のみを使っており，Reactなどのフレームワークや授業外の技術は使用していない．
 
 ## 2. 設計方針
 
-- **サーバ構成**：`report.js` 1つ（ポート `8080`）でトップページ `/` および3システム（`/book`，`/game`，`/song`）を提供する．
-- **strictモード**：JSファイル（`report.js`）の先頭に `"use strict";` を記述する．
-- **データ保持**：データはサーバプログラム内の配列変数 `games` に保持する（データベースは使用しない）．サーバを終了すると初期状態に戻る．
-- **IDの採番**：配列の長さではなく，専用の連番変数 `nextGameId`（初期値 `5`）で管理し，新規登録のたびに `+1` する．これにより，削除後や全件削除後に新規登録しても `id` が重複しない．
-- **番号（添字）の検証**：`:number` を受け取る4つのルート（詳細・編集・更新・削除）すべてで，共通関数 `parseIndex(raw, list)` により「0以上の整数かつ配列の長さ未満」であることを検証する．不正な値（負数・小数・範囲外・文字列など）の場合は HTTP ステータス `404` と一覧へのリンク付きエラー画面（`views/not_found.ejs`）を返す．
-- **HTTPメソッドの統一**：フォーム項目が多いため新規登録・更新には `POST`（`req.body`）を用い，`app.use(express.urlencoded({ extended: true }));` を設定する．削除は授業手本（`keiyo2`）の形式に揃えて `GET` とし，詳細ページを経由して実行する（確認ページは設けず，詳細ページ上でCSSにより削除ボタンの色と配置を分けて誤操作を防ぐ）．
-- **二重登録防止**：登録・更新・削除の後は `/game` にリダイレクトする．
-- **入力チェックと型変換**：必須チェックや範囲制限はHTMLの属性（`required`，`min`，`max`，`step`）で行い，サーバ側では数値項目（`year`，`hours`）を `Number(...)` で数値型に変換して保存する．
-
----
+- `report.js` 1つ（ポート8080）でトップページ `/` と3システム（`/book`，`/game`，`/song`）をまとめて動かす．
+- `report.js` の先頭に `"use strict";` を付ける．
+- データはプログラム内の配列 `games` に記録する．サーバを終了すると初期状態に戻る．
+- 新規登録時の `id` は配列の長さではなく変数 `nextGameId`（初期値5）で管理し，追加のたびに1増やす．削除後や全件削除後に追加しても `id` が重複しないようにするためである．
+- `:number` を受け取る4つのルート（詳細・編集・更新・削除）では，`parseIndex(raw, list)` で「0以上の整数かつ配列の長さ未満」か確認する．外れた場合は HTTP 404 で `views/not_found.ejs` を返す．
+- 新規登録と更新は項目が多いので `POST`（`req.body`）を使う．削除は手本（`keiyo2`）に揃えて `GET` とし，詳細ページから実行する（確認ページは作らない）．
+- 登録・更新・削除の後は `/game` にリダイレクトし，再読み込みによる二重登録を防ぐ．
+- 入力チェックはHTMLの属性（`required`，`min`，`max`，`step`）で行い，サーバ側では数値項目（`year`，`hours`）を `Number()` で数値に変換する．
 
 ## 3. 使用するファイル
 
 ファイル | 役割
 -|-
-`report.js` | サーバ本体（全3システムとトップページのルーティング・データ保持）
-`views/index.ejs` | トップページ（3システムへの入口）
+`report.js` | サーバ本体（全3システムとトップページの処理・データ）
+`views/index.ejs` | トップページ（システム一覧）
 `views/not_found.ejs` | 404エラー画面（3システム共通）
-`views/game.ejs` | ゲームライブラリの一覧表示テンプレート
-`views/game_detail.ejs` | ゲームライブラリの詳細表示テンプレート（編集・削除・一覧に戻るリンク付き）
-`views/game_edit.ejs` | ゲームライブラリの編集フォームテンプレート
-`public/game_new.html` | ゲームライブラリの新規登録フォーム（静的HTML）
-`public/report.css` | 全画面共通のスタイルシート
-
----
+`views/game.ejs` | ゲームライブラリの一覧
+`views/game_detail.ejs` | ゲームライブラリの詳細（編集・削除・一覧に戻るリンク付き）
+`views/game_edit.ejs` | ゲームライブラリの編集フォーム
+`public/game_new.html` | ゲームライブラリの新規登録フォーム
+`public/report.css` | 共通のスタイルシート
 
 ## 4. データ構造
 
-### 変数名
-
-- データ配列：`games`
-- 次のIDを保持する変数：`nextGameId`（初期値：`5`）
-
-### スキーマ
+配列名は `games`，次のIDを持つ変数名は `nextGameId`（初期値 `5`）とする．
 
 項目名 | 型 | 内容
 -|-|-
@@ -80,8 +67,6 @@
 2 | ELDEN RING | PC | アクションRPG | 2022 | 85 | プレイ中
 3 | ペルソナ5 ザ・ロイヤル | Switch | RPG | 2022 | 110 | クリア
 4 | ホロウナイト | PC | アクション | 2017 | 0 | 未プレイ
-
----
 
 ## 5. ページ遷移
 
@@ -123,9 +108,7 @@ notfound --> list : 「ゲームライブラリの一覧に戻る」をクリッ
 notfound --> top : 「トップに戻る」をクリック
 ```
 
-※ 全画面の上部ナビゲーションから `/`（トップ），`/book`，`/game`，`/song` へ移動できる．
-
----
+各画面の上部ナビゲーションから `/`（トップ），`/book`，`/game`，`/song` へ移動できる．
 
 ## 6. HTTPメソッドとリソース名一覧
 
@@ -140,14 +123,12 @@ notfound --> top : 「トップに戻る」をクリック
 更新（処理） | POST | `/game/update/:number` | `number` 番目のゲームのデータを更新する | `/game` へリダイレクトまたは404画面
 削除（処理） | GET | `/game/delete/:number` | `number` 番目のゲームのデータを削除する | `/game` へリダイレクトまたは404画面
 
-- `:number` は配列 `games` の添字（0から始まる整数）であり，データの `id` とは別物である．
-- `report.js` 内では `/game/create`，`/game/edit/:number`，`/game/delete/:number` を `/game/:number` より前に定義し，固定パスが `:number` として解釈されないようにしている．
-
----
+`:number` は配列 `games` の添字（0から始まる整数）であり，データの `id` とは別物である．
+`/game/create`，`/game/edit/:number`，`/game/delete/:number` は `/game/:number` より前に定義する．
 
 ## 7. リクエストボディのパラメータ一覧
 
-新規登録（`POST /game`）および更新（`POST /game/update/:number`）で共通のパラメータを送信する（ページ遷移図の `(1)`，`(2)`）．
+新規登録（`POST /game`）と更新（`POST /game/update/:number`）で同じパラメータを送る（遷移図の `(1)`，`(2)`）．
 
 パラメータ名 | 入力欄（`type`） | 必須／任意 | 内容 | 値・制約 | 新規時の初期値
 -|-|-|-|-|-
@@ -158,58 +139,52 @@ notfound --> top : 「トップに戻る」をクリック
 `hours` | `number` | 必須 | プレイ時間（時間） | 0〜10000の整数（`min="0" max="10000" step="1" required`） | `0`
 `status` | `radio` | 必須 | 状態 | `未プレイ`／`プレイ中`／`クリア`（`required`） | `未プレイ`
 
----
-
 ## 8. リソースごとの機能の詳細
 
 ### トップページ `GET /`
 
-- `books.length`，`games.length`，`songs.length` を `views/index.ejs` に渡して表示する．
-- 各システムの概要と登録件数，各一覧ページへのリンクを表示する．
+- `books.length`，`games.length`，`songs.length` を `views/index.ejs` に渡し，各システムへのリンクと登録件数を表示する．
 
 ### 一覧 `GET /game`
 
 - 配列 `games` を `{ data: games }` として `views/game.ejs` に渡す．
-- 登録件数（「全 ○ 件」）と新規登録（`/game/create`）へのリンクを表示する．
-- データが1件以上ある場合は，表形式で `id`，`title`（`/game/:number` へのリンク），`platform` を表示する．
-- データが0件の場合は空の表を出さず，「登録されているゲームはありません」の案内文を表示する．
+- 登録件数（「全 ○ 件」）と，表形式で `id`，`title`（`/game/:number` へのリンク），`platform` を表示する．
+- 0件のときは表を出さず，「登録されているゲームはありません．」と表示する．
+- 下部に新規登録（`/game/create`）へのリンクを置く．
 
 ### 新規登録（フォーム） `GET /game/create`
 
 - `/public/game_new.html` へリダイレクトする．
-- フォームの送信先は `POST /game` とする．
-- `hours` は `0`，`status` は `未プレイ` を初期値にする（未プレイのゲームをそのまま登録しやすいようにするため）．
-- 一覧ページ（`/game`）へ戻るリンクを配置する．
+- フォームの送信先は `POST /game` とする．`hours` は `0`，`status` は `未プレイ` を初期値にする．
+- 一覧（`/game`）に戻るリンクを置く．
 
 ### 新規登録（処理） `POST /game`
 
-- `req.body` から `title`，`platform`，`genre`，`year`，`hours`，`status` を受け取る．
-- `year` と `hours` は `Number(...)` で数値型に変換する．
-- `id` に `nextGameId` を設定してオブジェクトを作成し，`nextGameId` を `+1` したうえで `games.push(...)` で末尾に追加する．
+- `req.body` から各項目を受け取り，`year` と `hours` は `Number()` で数値に変換する．
+- `id` に `nextGameId` を入れて `games.push()` で追加し，`nextGameId` を1増やす．
 - 処理後は `/game` へリダイレクトする．
 
 ### 詳細表示 `GET /game/:number`
 
-- `parseIndex(req.params.number, games)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- 有効な場合は `{ number: index, data: games[index] }` を `views/game_detail.ejs` に渡す．
-- 全項目（`id`，`title`，`platform`，`genre`，`year`［単位：`年`］，`hours`［単位：`時間`］，`status`）を表形式で表示する．
-- 編集（`/game/edit/:number`），一覧に戻る（`/game`），削除（`/game/delete/:number`）のリンクを配置する．
+- `parseIndex(req.params.number, games)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- 有効なら `{ number: index, data: games[index] }` を `views/game_detail.ejs` に渡して全項目を表示する．
+- 発売年には「年」，プレイ時間には「時間」を付けて表示する．
+- 編集（`/game/edit/:number`），一覧に戻る（`/game`），削除（`/game/delete/:number`）へのリンクを置く．
 
 ### 編集（フォーム） `GET /game/edit/:number`
 
-- `parseIndex(req.params.number, games)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- 有効な場合は `{ number: index, data: games[index] }` を `views/game_edit.ejs` に渡す．
-- `id` は表示のみ（変更不可）とし，各入力欄に現在値を初期値として設定する．`status` のラジオボタンは現在値と一致する選択肢に `checked` を付与する．
-- フォームの送信先は `POST /game/update/:number` とし，「詳細に戻る（`/game/:number`）」と「一覧に戻る（`/game`）」のリンクを配置する．
+- `parseIndex(req.params.number, games)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- 有効なら `{ number: index, data: games[index] }` を `views/game_edit.ejs` に渡す．
+- `id` は表示のみ（変更不可）とし，各入力欄に現在値を入れる．`status` のラジオボタンは現在値に一致する項目へ `checked` を付ける．
+- 送信先は `POST /game/update/:number` とし，「詳細に戻る（`/game/:number`）」と「一覧に戻る（`/game`）」のリンクを置く．
 
 ### 更新（処理） `POST /game/update/:number`
 
-- `parseIndex(req.params.number, games)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- `games[index]` の `title`，`platform`，`genre`，`year`（`Number` 変換），`hours`（`Number` 変換），`status` を `req.body` の値で上書きする．`id` は変更しない．
+- `parseIndex(req.params.number, games)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- `games[index]` の各項目を `req.body` の値で上書きする（`year` と `hours` は `Number()` 変換）．`id` は変更しない．
 - 処理後は `/game` へリダイレクトする．
 
 ### 削除（処理） `GET /game/delete/:number`
 
-- `parseIndex(req.params.number, games)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- `games.splice(index, 1)` で対象データを配列から削除する．
-- 処理後は `/game` へリダイレクトする．
+- `parseIndex(req.params.number, games)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- `games.splice(index, 1)` で配列から削除し，`/game` へリダイレクトする．

@@ -27,9 +27,7 @@ function renderNotFound(res, systemName, listPath) {
   });
 }
 
-// ==============================
-// 初期データと採番用カウンタ
-// ==============================
+// 初期データと次のid（追加のたびに1増やす）
 
 // 1. 読書記録（/book）
 let books = [
@@ -58,9 +56,7 @@ let songs = [
 ];
 let nextSongId = 5;
 
-// ==============================
-// トップページ（/）
-// ==============================
+// トップページ
 app.get("/", (req, res) => {
   res.render("index", {
     bookCount: books.length,
@@ -69,9 +65,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// ==============================
-// 1. 読書記録（/book）
-// ==============================
+// 読書記録（/book）
 
 // 一覧
 app.get("/book", (req, res) => {
@@ -142,9 +136,7 @@ app.get("/book/:number", (req, res) => {
   res.render("book_detail", { number: index, data: books[index] });
 });
 
-// ==============================
-// 2. ゲームライブラリ（/game）
-// ==============================
+// ゲームライブラリ（/game）
 
 // 一覧
 app.get("/game", (req, res) => {
@@ -215,9 +207,7 @@ app.get("/game/:number", (req, res) => {
   res.render("game_detail", { number: index, data: games[index] });
 });
 
-// ==============================
-// 3. お気に入り楽曲リスト（/song）
-// ==============================
+// お気に入り楽曲リスト（/song）
 
 // 一覧
 app.get("/song", (req, res) => {
@@ -288,8 +278,6 @@ app.get("/song/:number", (req, res) => {
   res.render("song_detail", { number: index, data: songs[index] });
 });
 
-// ==============================
 // サーバ起動
-// ==============================
 const PORT = 8080;
 app.listen(PORT, () => console.log(`Report app listening on http://localhost:${PORT}`));

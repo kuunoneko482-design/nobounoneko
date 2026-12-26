@@ -2,10 +2,8 @@
 
 ## 1. 概要
 
-本システム「お気に入り楽曲リスト」は，好きな曲を一覧・詳細表示し，新規登録・編集・削除を行うWebアプリケーションである．
-授業の手本である京葉線データベースアプリ（`keiyo2`）をベースに，同一サーバ（`report.js`）上で動作する3つのシステム（`/book`，`/game`，`/song`）の1つとして統一されたリソース名・ページ遷移で実装している．
-
-本書は，本プログラムの保守・改良を行う開発者に向けて，サーバ構成，データ構造，ページ遷移，HTTPメソッドとリソース名，各機能の詳細をまとめたものである．
+好きな曲を一覧・詳細表示し，新規登録・編集・削除を行うWebアプリケーションである．
+授業で作った京葉線データベースアプリ（`keiyo2`）と同じ形をベースにしており，1つのサーバ（`report.js`）上で動かす3システム（`/book`，`/game`，`/song`）の1つとしてリソース名とページ遷移を統一している．
 
 - ソースコード（GitHub）：<https://github.com/kuunoneko482-design/nobounoneko>
 - 関連仕様書：
@@ -17,50 +15,39 @@
 ### 使用する技術
 
 - Node.js
-- Express 4（Webサーバ）
-- EJS（テンプレートエンジン）
-- HTML / CSS（静的ファイル配信による共通スタイルシート）
+- Express 4
+- EJS
+- HTML / CSS
 
-いずれも授業で説明した技術のみを使用している．Reactなどのフレームワークおよび授業で説明していない技術は使用していない．
-
----
+授業で説明した技術のみを使っており，Reactなどのフレームワークや授業外の技術は使用していない．
 
 ## 2. 設計方針
 
-- **サーバ構成**：`report.js` 1つ（ポート `8080`）でトップページ `/` および3システム（`/book`，`/game`，`/song`）を提供する．
-- **strictモード**：JSファイル（`report.js`）の先頭に `"use strict";` を記述する．
-- **データ保持**：データはサーバプログラム内の配列変数 `songs` に保持する（データベースは使用しない）．サーバを終了すると初期状態に戻る．
-- **IDの採番**：配列の長さではなく，専用の連番変数 `nextSongId`（初期値 `5`）で管理し，新規登録のたびに `+1` する．これにより，削除後や全件削除後に新規登録しても `id` が重複しない．
-- **番号（添字）の検証**：`:number` を受け取る4つのルート（詳細・編集・更新・削除）すべてで，共通関数 `parseIndex(raw, list)` により「0以上の整数かつ配列の長さ未満」であることを検証する．不正な値（負数・小数・範囲外・文字列など）の場合は HTTP ステータス `404` と一覧へのリンク付きエラー画面（`views/not_found.ejs`）を返す．
-- **HTTPメソッドの統一**：フォーム項目が多いため新規登録・更新には `POST`（`req.body`）を用い，`app.use(express.urlencoded({ extended: true }));` を設定する．削除は授業手本（`keiyo2`）の形式に揃えて `GET` とし，詳細ページを経由して実行する（確認ページは設けず，詳細ページ上でCSSにより削除ボタンの色と配置を分けて誤操作を防ぐ）．
-- **二重登録防止**：登録・更新・削除の後は `/song` にリダイレクトする．
-- **入力チェックと型変換**：必須チェックや範囲制限はHTMLの属性（`required`，`min`，`max`，`step`）で行い，サーバ側では数値項目（`year`，`rating`）を `Number(...)` で数値型に変換して保存する．任意項目である `album` が空文字の場合は，詳細画面で `未設定` と表示する．
-
----
+- `report.js` 1つ（ポート8080）でトップページ `/` と3システム（`/book`，`/game`，`/song`）をまとめて動かす．
+- `report.js` の先頭に `"use strict";` を付ける．
+- データはプログラム内の配列 `songs` に記録する．サーバを終了すると初期状態に戻る．
+- 新規登録時の `id` は配列の長さではなく変数 `nextSongId`（初期値5）で管理し，追加のたびに1増やす．削除後や全件削除後に追加しても `id` が重複しないようにするためである．
+- `:number` を受け取る4つのルート（詳細・編集・更新・削除）では，`parseIndex(raw, list)` で「0以上の整数かつ配列の長さ未満」か確認する．外れた場合は HTTP 404 で `views/not_found.ejs` を返す．
+- 新規登録と更新は項目が多いので `POST`（`req.body`）を使う．削除は手本（`keiyo2`）に揃えて `GET` とし，詳細ページから実行する（確認ページは作らない）．
+- 登録・更新・削除の後は `/song` にリダイレクトし，再読み込みによる二重登録を防ぐ．
+- 入力チェックはHTMLの属性（`required`，`min`，`max`，`step`）で行い，サーバ側では数値項目（`year`，`rating`）を `Number()` で数値に変換する．任意項目の `album` が空のときは詳細画面で `未設定` と表示する．
 
 ## 3. 使用するファイル
 
 ファイル | 役割
 -|-
-`report.js` | サーバ本体（全3システムとトップページのルーティング・データ保持）
-`views/index.ejs` | トップページ（3システムへの入口）
+`report.js` | サーバ本体（全3システムとトップページの処理・データ）
+`views/index.ejs` | トップページ（システム一覧）
 `views/not_found.ejs` | 404エラー画面（3システム共通）
-`views/song.ejs` | お気に入り楽曲リストの一覧表示テンプレート
-`views/song_detail.ejs` | お気に入り楽曲リストの詳細表示テンプレート（編集・削除・一覧に戻るリンク付き）
-`views/song_edit.ejs` | お気に入り楽曲リストの編集フォームテンプレート
-`public/song_new.html` | お気に入り楽曲リストの新規登録フォーム（静的HTML）
-`public/report.css` | 全画面共通のスタイルシート
-
----
+`views/song.ejs` | お気に入り楽曲リストの一覧
+`views/song_detail.ejs` | お気に入り楽曲リストの詳細（編集・削除・一覧に戻るリンク付き）
+`views/song_edit.ejs` | お気に入り楽曲リストの編集フォーム
+`public/song_new.html` | お気に入り楽曲リストの新規登録フォーム
+`public/report.css` | 共通のスタイルシート
 
 ## 4. データ構造
 
-### 変数名
-
-- データ配列：`songs`
-- 次のIDを保持する変数：`nextSongId`（初期値：`5`）
-
-### スキーマ
+配列名は `songs`，次のIDを持つ変数名は `nextSongId`（初期値 `5`）とする．
 
 項目名 | 型 | 内容
 -|-|-
@@ -80,8 +67,6 @@
 2 | 怪獣の花唄 | Vaundy | strobo | 2020 | ロック | 5
 3 | KICK BACK | 米津玄師 | LOST CORNER | 2022 | ロック | 4
 4 | Bling-Bang-Bang-Born | Creepy Nuts | （空文字） | 2024 | ヒップホップ | 4
-
----
 
 ## 5. ページ遷移
 
@@ -123,9 +108,7 @@ notfound --> list : 「お気に入り楽曲リストの一覧に戻る」をク
 notfound --> top : 「トップに戻る」をクリック
 ```
 
-※ 全画面の上部ナビゲーションから `/`（トップ），`/book`，`/game`，`/song` へ移動できる．
-
----
+各画面の上部ナビゲーションから `/`（トップ），`/book`，`/game`，`/song` へ移動できる．
 
 ## 6. HTTPメソッドとリソース名一覧
 
@@ -140,14 +123,12 @@ notfound --> top : 「トップに戻る」をクリック
 更新（処理） | POST | `/song/update/:number` | `number` 番目の曲のデータを更新する | `/song` へリダイレクトまたは404画面
 削除（処理） | GET | `/song/delete/:number` | `number` 番目の曲のデータを削除する | `/song` へリダイレクトまたは404画面
 
-- `:number` は配列 `songs` の添字（0から始まる整数）であり，データの `id` とは別物である．
-- `report.js` 内では `/song/create`，`/song/edit/:number`，`/song/delete/:number` を `/song/:number` より前に定義し，固定パスが `:number` として解釈されないようにしている．
-
----
+`:number` は配列 `songs` の添字（0から始まる整数）であり，データの `id` とは別物である．
+`/song/create`，`/song/edit/:number`，`/song/delete/:number` は `/song/:number` より前に定義する．
 
 ## 7. リクエストボディのパラメータ一覧
 
-新規登録（`POST /song`）および更新（`POST /song/update/:number`）で共通のパラメータを送信する（ページ遷移図の `(1)`，`(2)`）．
+新規登録（`POST /song`）と更新（`POST /song/update/:number`）で同じパラメータを送る（遷移図の `(1)`，`(2)`）．
 
 パラメータ名 | 入力欄（`type`） | 必須／任意 | 内容 | 値・制約 | 新規時の初期値
 -|-|-|-|-|-
@@ -158,58 +139,52 @@ notfound --> top : 「トップに戻る」をクリック
 `genre` | `text` | 必須 | ジャンル | 文字列（例：J-POP，ロック，`required`） | 空欄
 `rating` | `radio` | 必須 | お気に入り度 | `1`／`2`／`3`／`4`／`5`（`required`） | `3`
 
----
-
 ## 8. リソースごとの機能の詳細
 
 ### トップページ `GET /`
 
-- `books.length`，`games.length`，`songs.length` を `views/index.ejs` に渡して表示する．
-- 各システムの概要と登録件数，各一覧ページへのリンクを表示する．
+- `books.length`，`games.length`，`songs.length` を `views/index.ejs` に渡し，各システムへのリンクと登録件数を表示する．
 
 ### 一覧 `GET /song`
 
 - 配列 `songs` を `{ data: songs }` として `views/song.ejs` に渡す．
-- 登録件数（「全 ○ 件」）と新規登録（`/song/create`）へのリンクを表示する．
-- データが1件以上ある場合は，表形式で `id`，`title`（`/song/:number` へのリンク），`artist` を表示する．
-- データが0件の場合は空の表を出さず，「登録されている曲はありません」の案内文を表示する．
+- 登録件数（「全 ○ 件」）と，表形式で `id`，`title`（`/song/:number` へのリンク），`artist` を表示する．
+- 0件のときは表を出さず，「登録されている曲はありません．」と表示する．
+- 下部に新規登録（`/song/create`）へのリンクを置く．
 
 ### 新規登録（フォーム） `GET /song/create`
 
 - `/public/song_new.html` へリダイレクトする．
-- フォームの送信先は `POST /song` とする．
-- `rating` は `3` を初期選択にする．`album` はシングル曲などアルバム未収録の曲も登録できるよう任意入力としている．
-- 一覧ページ（`/song`）へ戻るリンクを配置する．
+- フォームの送信先は `POST /song` とする．`rating` は `3` を初期選択にし，`album` は空欄可とする．
+- 一覧（`/song`）に戻るリンクを置く．
 
 ### 新規登録（処理） `POST /song`
 
-- `req.body` から `title`，`artist`，`album`，`year`，`genre`，`rating` を受け取る．
-- `year` と `rating` は `Number(...)` で数値型に変換する．
-- `id` に `nextSongId` を設定してオブジェクトを作成し，`nextSongId` を `+1` したうえで `songs.push(...)` で末尾に追加する．
+- `req.body` から各項目を受け取り，`year` と `rating` は `Number()` で数値に変換する．
+- `id` に `nextSongId` を入れて `songs.push()` で追加し，`nextSongId` を1増やす．
 - 処理後は `/song` へリダイレクトする．
 
 ### 詳細表示 `GET /song/:number`
 
-- `parseIndex(req.params.number, songs)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- 有効な場合は `{ number: index, data: songs[index] }` を `views/song_detail.ejs` に渡す．
-- 全項目（`id`，`title`，`artist`，`album`［空文字の場合は `未設定` と表示］，`year`［単位：`年`］，`genre`，`rating`［表記：`○ / 5`］）を表形式で表示する．
-- 編集（`/song/edit/:number`），一覧に戻る（`/song`），削除（`/song/delete/:number`）のリンクを配置する．
+- `parseIndex(req.params.number, songs)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- 有効なら `{ number: index, data: songs[index] }` を `views/song_detail.ejs` に渡して全項目を表示する．
+- `album` が空のときは「未設定」と表示する．発売年には「年」，お気に入り度には「/ 5」を付けて表示する．
+- 編集（`/song/edit/:number`），一覧に戻る（`/song`），削除（`/song/delete/:number`）へのリンクを置く．
 
 ### 編集（フォーム） `GET /song/edit/:number`
 
-- `parseIndex(req.params.number, songs)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- 有効な場合は `{ number: index, data: songs[index] }` を `views/song_edit.ejs` に渡す．
-- `id` は表示のみ（変更不可）とし，各入力欄に現在値を初期値として設定する．`rating` のラジオボタンは現在値と一致する選択肢に `checked` を付与する．
-- フォームの送信先は `POST /song/update/:number` とし，「詳細に戻る（`/song/:number`）」と「一覧に戻る（`/song`）」のリンクを配置する．
+- `parseIndex(req.params.number, songs)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- 有効なら `{ number: index, data: songs[index] }` を `views/song_edit.ejs` に渡す．
+- `id` は表示のみ（変更不可）とし，各入力欄に現在値を入れる．`rating` のラジオボタンは現在値に一致する項目へ `checked` を付ける．
+- 送信先は `POST /song/update/:number` とし，「詳細に戻る（`/song/:number`）」と「一覧に戻る（`/song`）」のリンクを置く．
 
 ### 更新（処理） `POST /song/update/:number`
 
-- `parseIndex(req.params.number, songs)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- `songs[index]` の `title`，`artist`，`album`，`year`（`Number` 変換），`genre`，`rating`（`Number` 変換）を `req.body` の値で上書きする．`id` は変更しない．
+- `parseIndex(req.params.number, songs)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- `songs[index]` の各項目を `req.body` の値で上書きする（`year` と `rating` は `Number()` 変換）．`id` は変更しない．
 - 処理後は `/song` へリダイレクトする．
 
 ### 削除（処理） `GET /song/delete/:number`
 
-- `parseIndex(req.params.number, songs)` で番号を検証する．無効な場合は HTTP 404 で `views/not_found.ejs` を返す．
-- `songs.splice(index, 1)` で対象データを配列から削除する．
-- 処理後は `/song` へリダイレクトする．
+- `parseIndex(req.params.number, songs)` で番号を確認し，無効なら HTTP 404 で `views/not_found.ejs` を返す．
+- `songs.splice(index, 1)` で配列から削除し，`/song` へリダイレクトする．
